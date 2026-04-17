@@ -1,0 +1,182 @@
+/* ============ 婚礼请帖主题样式 ============ */
+
+/* -- 主题色变量 -- */
+page {
+  --color-primary: #D4A574;        /* 金色/香槟色 */
+  --color-primary-light: #E8C9A0;  /* 浅金色 */
+  --color-primary-dark: #B8956A;   /* 深金色 */
+  --color-accent: #E8A0B4;         /* 玫瑰粉 */
+  --color-accent-light: #F5D0DC;   /* 浅粉 */
+  --color-accent-dark: #C97D94;    /* 深粉 */
+
+  --bg-primary: #FFF8F5;           /* 主背景色（暖白） */
+  --bg-secondary: #FFF0EB;         /* 次背景色 */
+  --bg-card: rgba(255, 255, 255, 0.85); /* 卡片背景 */
+  --bg-overlay: rgba(0, 0, 0, 0.35);    /* 遮罩层 */
+
+  --text-primary: #5C4033;         /* 主文字色（深棕） */
+  --text-secondary: #8B7355;       /* 次文字色 */
+  --text-light: #B4A08E;           /* 浅色文字 */
+  --text-white: #FFFFFF;           /* 白色文字 */
+  --text-gold: #C9A96E;            /* 金色文字 */
+
+  --border-light: rgba(212, 165, 116, 0.3); /* 浅边框 */
+  --shadow-soft: 0 4rpx 20rpx rgba(212, 165, 116, 0.15); /* 柔和阴影 */
+  --shadow-card: 0 8rpx 40rpx rgba(139, 115, 85, 0.1);   /* 卡片阴影 */
+
+  --radius-sm: 12rpx;
+  --radius-md: 20rpx;
+  --radius-lg: 32rpx;
+  --radius-full: 999rpx;
+
+  --spacing-xs: 16rpx;
+  --spacing-sm: 24rpx;
+  --spacing-md: 40rpx;
+  --spacing-lg: 60rpx;
+  --spacing-xl: 80rpx;
+}
+
+/* -- 公共装饰样式 -- */
+
+/* 花卉装饰分隔线 */
+.divider-flower {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-md) 0;
+}
+
+.divider-flower::before,
+.divider-flower::after {
+  content: '';
+  flex: 1;
+  height: 1rpx;
+  background: linear-gradient(to right, transparent, var(--color-primary-light), transparent);
+  max-width: 200rpx;
+}
+
+.divider-flower text {
+  padding: 0 var(--spacing-sm);
+  color: var(--color-primary);
+  font-size: 36rpx;
+}
+
+/* 板块标题 */
+.section-title {
+  text-align: center;
+  margin-bottom: var(--spacing-lg);
+}
+
+.section-title .title-en {
+  display: block;
+  font-size: 22rpx;
+  letter-spacing: 8rpx;
+  color: var(--color-primary);
+  text-transform: uppercase;
+  margin-bottom: 12rpx;
+}
+
+.section-title .title-cn {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: 4rpx;
+}
+
+/* 卡片样式 */
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-md);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(10rpx);
+}
+
+/* 按钮样式 */
+.btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 88rpx;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  color: var(--text-white);
+  font-size: 30rpx;
+  letter-spacing: 4rpx;
+  border-radius: var(--radius-full);
+  border: none;
+  box-shadow: 0 6rpx 24rpx rgba(212, 165, 116, 0.4);
+}
+
+.btn-primary::after {
+  border: none;
+}
+
+.btn-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 88rpx;
+  background: transparent;
+  color: var(--color-primary);
+  font-size: 30rpx;
+  letter-spacing: 4rpx;
+  border-radius: var(--radius-full);
+  border: 2rpx solid var(--color-primary);
+}
+
+.btn-secondary::after {
+  border: none;
+}
+
+/* -- 动画关键帧 -- */
+
+/* 淡入上移 */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(60rpx);
+  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.fade-in-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 淡入 */
+.fade-in {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+}
+
+/* 缩放淡入 */
+.scale-in {
+  opacity: 0;
+  transform: scale(0.9);
+  transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.scale-in.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ============ 点击交互反馈 ============ */
+.btn-hover {
+  opacity: 0.85;
+  transform: scale(0.98);
+  transition: all 0.1s ease;
+}
+
+.card-hover {
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 2rpx 10rpx rgba(139, 115, 85, 0.05);
+  transition: all 0.1s ease;
+}
+

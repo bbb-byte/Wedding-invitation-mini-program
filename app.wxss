@@ -1,0 +1,25 @@
+/* ============ 全局样式 ============ */
+@import './styles/theme.wxss';
+
+page {
+  font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 28rpx;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* 滚动条隐藏 */
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* 通用重置 */
+view, text, image {
+  box-sizing: border-box;
+}
+
+image {
+  display: block;
+}

@@ -1,0 +1,63 @@
+/* 倒计时组件样式 */
+.countdown-wrap {
+  text-align: center;
+  padding: var(--spacing-md) 0;
+}
+
+.countdown-label {
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  letter-spacing: 4rpx;
+  margin-bottom: var(--spacing-sm);
+}
+
+.countdown-timer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+}
+
+.countdown-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 100rpx;
+}
+
+.countdown-num {
+  width: 100rpx;
+  height: 100rpx;
+  line-height: 100rpx;
+  text-align: center;
+  font-size: 48rpx;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  background: linear-gradient(145deg, #FFFFFF, #FFF0EB);
+  border-radius: var(--radius-md);
+  box-shadow: 
+    4rpx 4rpx 12rpx rgba(212, 165, 116, 0.15),
+    -4rpx -4rpx 12rpx rgba(255, 255, 255, 0.8);
+  font-family: 'DIN Alternate', 'Helvetica Neue', sans-serif;
+}
+
+.countdown-unit {
+  font-size: 22rpx;
+  color: var(--text-light);
+  margin-top: 8rpx;
+  letter-spacing: 2rpx;
+}
+
+.countdown-separator {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 28rpx;
+}
+
+.countdown-expired {
+  font-size: 36rpx;
+  color: var(--color-primary);
+  font-weight: 600;
+  letter-spacing: 4rpx;
+}

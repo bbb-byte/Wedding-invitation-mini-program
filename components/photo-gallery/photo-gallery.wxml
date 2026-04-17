@@ -1,0 +1,47 @@
+<view class="gallery-wrap">
+  <!-- 轮播展示 -->
+  <swiper 
+    class="gallery-swiper"
+    autoplay="{{true}}"
+    interval="{{3500}}"
+    duration="{{800}}"
+    circular="{{true}}"
+    previous-margin="60rpx"
+    next-margin="60rpx"
+    bindchange="onSwiperChange"
+    easing-function="easeInOutCubic"
+  >
+    <swiper-item 
+      wx:for="{{photos}}" 
+      wx:key="index"
+      class="gallery-item"
+    >
+      <view class="gallery-card {{currentIndex === index ? 'active' : ''}}">
+        <image 
+          class="gallery-image" 
+          src="{{item}}" 
+          mode="aspectFill"
+          data-index="{{index}}"
+          bindtap="previewImage"
+          lazy-load="{{true}}"
+        />
+      </view>
+    </swiper-item>
+  </swiper>
+
+  <!-- 指示器 -->
+  <view class="gallery-dots">
+    <view 
+      wx:for="{{photos}}" 
+      wx:key="index"
+      class="gallery-dot {{currentIndex === index ? 'active' : ''}}"
+    ></view>
+  </view>
+
+  <!-- 照片计数 -->
+  <view class="gallery-counter">
+    <text>{{currentIndex + 1}}</text>
+    <text class="gallery-counter-sep">/</text>
+    <text>{{photos.length}}</text>
+  </view>
+</view>

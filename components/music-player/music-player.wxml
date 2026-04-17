@@ -1,0 +1,85 @@
+<!-- 音乐播放悬浮按钮 -->
+<view class="music-player-wrapper">
+  <!-- 声波涟漪（播放时显示） -->
+  <view class="music-ripple" wx:if="{{rotating}}"></view>
+  
+  <view class="music-player" catchtap="toggleMusic">
+    <view class="music-icon {{rotating ? 'rotating' : ''}}">
+      <view class="music-note">♫</view>
+    </view>
+  </view>
+</view>
+
+<!-- 长按打开歌曲选择面板 -->
+<view class="music-change-area" catchlongpress="openMusicPanel" catchtap="toggleMusic"></view>
+
+
+<!-- ===== 歌曲选择面板 ===== -->
+<view class="music-panel-mask {{showMusicPanel ? 'show' : ''}}" catchtap="closeMusicPanel">
+  <view class="music-panel {{showMusicPanel ? 'show' : ''}}" catchtap="preventClose">
+
+    <!-- 面板顶部 -->
+    <view class="panel-header">
+      <text class="panel-title">🎵 选择婚礼音乐</text>
+      <view class="panel-close" catchtap="closeMusicPanel">✕</view>
+    </view>
+
+    <!-- 分类标签 -->
+    <scroll-view scroll-x class="category-scroll">
+      <view class="category-list">
+        <view
+          wx:for="{{categories}}"
+          wx:key="key"
+          class="category-tag {{activeCategory === item.key ? 'active' : ''}}"
+          data-key="{{item.key}}"
+          catchtap="switchCategory"
+        >
+          <text>{{item.name}}</text>
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- 歌曲列表 -->
+    <scroll-view scroll-y class="song-scroll">
+      <view
+        wx:for="{{filteredSongs}}"
+        wx:key="url"
+        class="song-item {{songList[currentSongIndex].url === item.url ? 'playing' : ''}}"
+        data-index="{{index}}"
+        catchtap="selectSong"
+      >
+        <view class="song-index">
+          <text wx:if="{{songList[currentSongIndex].url === item.url}}" class="playing-icon">♪</text>
+          <text wx:else>{{index + 1}}</text>
+        </view>
+        <view class="song-info">
+          <text class="song-name">{{item.name}}</text>
+          <text class="song-artist">{{item.artist}}</text>
+        </view>
+        <view class="song-play-btn">
+          <text>▶</text>
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- 自定义链接 -->
+    <view class="custom-url-section">
+      <view class="custom-label">
+        <text>🔗 或输入自定义音乐链接</text>
+      </view>
+      <view class="custom-input-row">
+        <input
+          class="custom-input"
+          placeholder="粘贴音乐链接..."
+          placeholder-class="custom-placeholder"
+          value="{{customUrl}}"
+          bindinput="onCustomUrlInput"
+        />
+        <view class="custom-btn" catchtap="useCustomUrl">
+          <text>使用</text>
+        </view>
+      </view>
+    </view>
+
+  </view>
+</view>

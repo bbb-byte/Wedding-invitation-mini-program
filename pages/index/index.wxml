@@ -1,0 +1,368 @@
+<!-- 婚礼请帖主页面 -->
+<view class="page-container">
+
+  <!-- 背景音乐播放器 -->
+  <music-player 
+    musicUrl="{{musicUrl}}" 
+    musicTitle="{{musicTitle}}"
+    autoplay="{{true}}"
+    bind:musicChange="onMusicChange"
+  />
+
+  <!-- 花瓣飘落动画 -->
+  <view class="petals-container">
+    <view 
+      wx:for="{{petals}}" 
+      wx:key="id"
+      class="petal petal-type-{{item.type}}"
+      style="left:{{item.left}}%; animation-delay:{{item.delay}}s; animation-duration:{{item.duration}}s; font-size:{{item.size}}rpx; opacity:{{item.opacity}};"
+    >
+      <text wx:if="{{item.type === 0}}">🌸</text>
+      <text wx:elif="{{item.type === 1}}">💕</text>
+      <text wx:else>✨</text>
+    </view>
+  </view>
+
+  <!-- ===== 板块1: 封面 ===== -->
+  <view class="section section-cover">
+    <view class="cover-bg">
+      <!-- 封面装饰 -->
+      <view class="cover-ornament top-left">❀</view>
+      <view class="cover-ornament top-right">❀</view>
+      <view class="cover-ornament bottom-left">❀</view>
+      <view class="cover-ornament bottom-right">❀</view>
+
+      <view class="cover-content {{coverVisible ? 'visible' : ''}}">
+        <!-- 顶部英文 -->
+        <view class="cover-subtitle fade-in-up {{coverVisible ? 'visible' : ''}}">
+          <text>WEDDING INVITATION</text>
+        </view>
+
+        <!-- 装饰线 -->
+        <view class="cover-line fade-in {{coverVisible ? 'visible' : ''}}"></view>
+
+        <!-- 新人姓名 -->
+        <view class="cover-names scale-in {{coverVisible ? 'visible' : ''}}">
+          <text class="name-groom">{{groomName}}</text>
+          <text class="name-and">&</text>
+          <text class="name-bride">{{brideName}}</text>
+        </view>
+
+        <!-- 婚礼标语 -->
+        <view class="cover-title fade-in-up {{coverVisible ? 'visible' : ''}}">
+          <text>{{invitationTitle}}</text>
+        </view>
+
+        <!-- 日期 -->
+        <view class="cover-date fade-in-up {{coverVisible ? 'visible' : ''}}">
+          <text>{{weddingDate}}</text>
+        </view>
+
+        <!-- 滑动提示 -->
+        <view class="scroll-hint fade-in {{coverVisible ? 'visible' : ''}}">
+          <text class="scroll-text">向上滑动查看</text>
+          <view class="scroll-arrow">
+            <text>⌃</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 板块2: 邀请函正文 ===== -->
+  <view class="section section-invitation">
+    <view class="invitation-content fade-in-up {{section1Visible ? 'visible' : ''}}">
+      <!-- 标题 -->
+      <view class="section-title">
+        <text class="title-en">INVITATION</text>
+        <text class="title-cn">邀 请 函</text>
+      </view>
+
+      <!-- 装饰 -->
+      <view class="invitation-ornament">✿</view>
+
+      <!-- 正文 -->
+      <view class="invitation-card card">
+        <view class="invitation-text">
+          <text>{{invitationText}}</text>
+        </view>
+
+        <view class="divider-flower">
+          <text>♡</text>
+        </view>
+
+        <view class="couple-message">
+          <text>{{coupleMessage}}</text>
+        </view>
+
+        <!-- 新人签名 -->
+        <view class="couple-sign">
+          <text class="sign-name">{{groomFullName}}</text>
+          <text class="sign-and">&</text>
+          <text class="sign-name">{{brideFullName}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 板块3: 爱情时间线 ===== -->
+  <view class="section section-timeline">
+    <view class="fade-in-up {{section2Visible ? 'visible' : ''}}">
+      <view class="section-title">
+        <text class="title-en">OUR LOVE STORY</text>
+        <text class="title-cn">爱情故事</text>
+      </view>
+    </view>
+
+    <view class="timeline">
+      <view class="timeline-line"></view>
+      <view 
+        wx:for="{{loveStory}}" 
+        wx:key="index"
+        class="timeline-item {{index % 2 === 0 ? 'left' : 'right'}} fade-in-up {{section2Visible ? 'visible' : ''}}"
+        style="transition-delay: {{index * 0.2}}s;"
+      >
+        <view class="timeline-dot">
+          <view class="timeline-dot-inner"></view>
+        </view>
+        <view class="timeline-card card">
+          <image 
+            class="timeline-photo" 
+            src="{{photos[item.photoIndex]}}" 
+            mode="aspectFill"
+            lazy-load="{{true}}"
+          />
+          <view class="timeline-info">
+            <text class="timeline-date">{{item.date}}</text>
+            <text class="timeline-title">{{item.title}}</text>
+            <text class="timeline-desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 板块4: 婚纱照相册 ===== -->
+  <view class="section section-gallery">
+    <view class="fade-in-up {{section3Visible ? 'visible' : ''}}">
+      <view class="section-title">
+        <text class="title-en">PHOTO GALLERY</text>
+        <text class="title-cn">甜蜜相册</text>
+      </view>
+    </view>
+
+    <view class="scale-in {{section3Visible ? 'visible' : ''}}">
+      <photo-gallery photos="{{galleryPhotos}}" />
+    </view>
+
+    <view class="gallery-tip fade-in {{section3Visible ? 'visible' : ''}}">
+      <text>点击照片可查看大图</text>
+    </view>
+  </view>
+
+  <!-- ===== 板块5: 婚礼信息 ===== -->
+  <view class="section section-info">
+    <view class="fade-in-up {{section4Visible ? 'visible' : ''}}">
+      <view class="section-title">
+        <text class="title-en">WEDDING DETAILS</text>
+        <text class="title-cn">婚礼详情</text>
+      </view>
+    </view>
+
+    <view class="info-content fade-in-up {{section4Visible ? 'visible' : ''}}">
+      <!-- 倒计时 -->
+      <view class="info-countdown card">
+        <countdown 
+          targetDate="{{weddingDate}}"
+          targetTime="{{weddingTime}}"
+        />
+      </view>
+
+      <!-- 日期信息 -->
+      <view class="info-card card">
+        <view class="info-icon">📅</view>
+        <view class="info-label">婚礼日期</view>
+        <view class="info-value">{{weddingDate}}</view>
+        <view class="info-sub">{{weddingLunarDate}} · {{weddingWeekDay}}</view>
+      </view>
+
+      <!-- 时间信息 -->
+      <view class="info-card card">
+        <view class="info-icon">⏰</view>
+        <view class="info-label">婚礼时间</view>
+        <view class="info-value">{{weddingTime}}</view>
+        <view class="info-sub">敬请准时出席</view>
+      </view>
+
+      <!-- 地点信息 -->
+      <view class="info-card card" bindtap="openMap" hover-class="card-hover">
+        <view class="info-icon">📍</view>
+        <view class="info-label">婚礼地点</view>
+        <view class="info-value">{{weddingVenue}}</view>
+        <view class="info-sub">{{weddingHall}}</view>
+        <view class="info-address">{{weddingAddress}}</view>
+        <view class="info-nav-btn" hover-class="btn-hover">
+          <text>📍 点击导航</text>
+        </view>
+      </view>
+
+      <!-- 联系电话 -->
+      <view class="info-card card" bindtap="callPhone" hover-class="card-hover">
+        <view class="info-icon">📞</view>
+        <view class="info-label">联系电话</view>
+        <view class="info-value highlight">点击拨打</view>
+      </view>
+
+      <!-- 婚礼提醒 -->
+      <view class="reminder-section">
+        <view class="divider-flower">
+          <text>🔔</text>
+        </view>
+
+        <view wx:if="{{!reminderSet}}">
+          <view class="reminder-tip">开启提醒，婚礼前我们会通知您</view>
+          <button class="btn-primary reminder-btn" bindtap="setReminder" hover-class="btn-hover">
+            <text>🔔 开启婚礼提醒</text>
+          </button>
+        </view>
+
+        <view wx:else class="reminder-set">
+          <view class="reminder-status">
+            <text>✅ 婚礼提醒已开启</text>
+          </view>
+          <view class="reminder-sub">我们会在婚礼前提醒您</view>
+          <view class="reminder-cancel" bindtap="cancelReminder">
+            <text>取消提醒</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 板块6: 祝福留言 ===== -->
+  <view class="section section-blessings">
+    <view class="fade-in-up {{section5Visible ? 'visible' : ''}}">
+      <view class="section-title">
+        <text class="title-en">BEST WISHES</text>
+        <text class="title-cn">送上祝福</text>
+      </view>
+    </view>
+
+    <!-- 留言输入 -->
+    <view class="blessing-form card fade-in-up {{section5Visible ? 'visible' : ''}}">
+      <input 
+        class="blessing-input" 
+        placeholder="您的姓名" 
+        placeholder-class="input-placeholder"
+        value="{{blessingName}}"
+        bindinput="onBlessingNameInput"
+        maxlength="20"
+        confirm-type="next"
+      />
+      
+      <!-- 快捷祝福语 -->
+      <scroll-view scroll-x class="quick-blessings">
+        <view class="quick-blessings-list">
+          <view 
+            wx:for="{{quickBlessings}}" 
+            wx:key="*this"
+            class="quick-tag"
+            bindtap="useQuickBlessing"
+            data-text="{{item}}"
+            hover-class="btn-hover"
+          >
+            <text>{{item}}</text>
+          </view>
+        </view>
+      </scroll-view>
+
+      <textarea 
+        class="blessing-textarea" 
+        placeholder="写下您对新人的祝福..." 
+        placeholder-class="input-placeholder"
+        value="{{blessingContent}}"
+        bindinput="onBlessingContentInput"
+        bindconfirm="submitBlessing"
+        maxlength="200"
+        auto-height="{{true}}"
+        confirm-type="send"
+      />
+      <button class="btn-primary" bindtap="submitBlessing" hover-class="btn-hover">
+        <text>💌 送出祝福</text>
+      </button>
+    </view>
+
+    <!-- 留言列表 -->
+    <view class="blessing-list" wx:if="{{blessings.length > 0}}">
+      <view 
+        wx:for="{{blessings}}" 
+        wx:key="id"
+        class="blessing-item card fade-in-up {{section5Visible ? 'visible' : ''}}"
+        style="transition-delay: {{index * 0.1}}s;"
+      >
+        <view class="blessing-header">
+          <view class="blessing-avatar">
+            <text>{{item.name[0]}}</text>
+          </view>
+          <view class="blessing-meta">
+            <text class="blessing-name-text">{{item.name}}</text>
+            <text class="blessing-time">{{item.time}}</text>
+          </view>
+        </view>
+        <view class="blessing-body">
+          <text>{{item.content}}</text>
+        </view>
+        <view class="blessing-footer">
+          <view 
+            class="blessing-like {{item.liked ? 'liked' : ''}}" 
+            bindtap="likeBlessing"
+            data-id="{{item.id}}"
+          >
+            <text class="like-icon">{{item.liked ? '❤️' : '🤍'}}</text>
+            <text class="like-count">{{item.likes}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="blessing-empty" wx:else>
+      <text>还没有祝福，成为第一个送上祝福的人吧 💕</text>
+    </view>
+  </view>
+
+  <!-- ===== 板块7: 尾声 ===== -->
+  <view class="section section-footer">
+    <view class="footer-content fade-in-up {{section6Visible ? 'visible' : ''}}">
+      <view class="footer-ornament">❀</view>
+      <view class="footer-thanks">
+        <text>感谢您的到来</text>
+      </view>
+      <view class="footer-names">
+        <text>{{groomName}} ♡ {{brideName}}</text>
+      </view>
+      <view class="footer-date">
+        <text>{{weddingDate}}</text>
+      </view>
+
+      <view class="footer-divider"></view>
+
+      <!-- 分享按钮 -->
+      <button class="btn-secondary share-btn" open-type="share" hover-class="btn-hover">
+        <text>📤 分享给亲友</text>
+      </button>
+
+      <view class="footer-wish">
+        <text>愿所有的美好如期而至</text>
+      </view>
+
+      <!-- 仅创建者可见：管理入口 -->
+      <view wx:if="{{isCreator}}" class="creator-section">
+        <view class="creator-divider"></view>
+        <view class="creator-btn" bindtap="goToStats" hover-class="btn-hover">
+          <text>📋 请帖发送统计</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+</view>

@@ -1,0 +1,27 @@
+<view class="countdown-wrap">
+  <view class="countdown-label">距离婚礼还有</view>
+  <view class="countdown-timer" wx:if="{{!expired}}">
+    <view class="countdown-item">
+      <view class="countdown-num">{{days}}</view>
+      <view class="countdown-unit">天</view>
+    </view>
+    <view class="countdown-separator">:</view>
+    <view class="countdown-item">
+      <view class="countdown-num">{{hours}}</view>
+      <view class="countdown-unit">时</view>
+    </view>
+    <view class="countdown-separator">:</view>
+    <view class="countdown-item">
+      <view class="countdown-num">{{minutes}}</view>
+      <view class="countdown-unit">分</view>
+    </view>
+    <view class="countdown-separator">:</view>
+    <view class="countdown-item">
+      <view class="countdown-num">{{seconds}}</view>
+      <view class="countdown-unit">秒</view>
+    </view>
+  </view>
+  <view class="countdown-expired" wx:else>
+    <text>🎉 婚礼进行中 🎉</text>
+  </view>
+</view>

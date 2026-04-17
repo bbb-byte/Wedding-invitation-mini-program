@@ -1,0 +1,731 @@
+/* ============ 主页面样式 ============ */
+
+.page-container {
+  position: relative;
+  min-height: 100vh;
+  background: var(--bg-primary);
+  overflow: hidden;
+}
+
+/* ===== 花瓣飘落动画 ===== */
+.petals-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 100;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.petal {
+  position: absolute;
+  top: -60rpx;
+  animation: petalFall linear infinite;
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translateY(-60rpx) rotate(0deg) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg) translateX(100rpx);
+    opacity: 0;
+  }
+}
+
+/* ===== 板块通用 ===== */
+.section {
+  position: relative;
+  padding: var(--spacing-xl) var(--spacing-md);
+}
+
+/* ===== 封面板块 ===== */
+.section-cover {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: linear-gradient(
+    180deg,
+    #FFF5F0 0%,
+    #FFEEE6 30%,
+    #FFE4D6 60%,
+    #FFD4C2 100%
+  );
+}
+
+.cover-bg {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* 封面四角装饰 */
+.cover-ornament {
+  position: absolute;
+  font-size: 56rpx;
+  color: var(--color-primary-light);
+  opacity: 0.4;
+}
+
+.cover-ornament.top-left {
+  top: 120rpx;
+  left: 60rpx;
+  transform: rotate(-45deg);
+}
+
+.cover-ornament.top-right {
+  top: 120rpx;
+  right: 60rpx;
+  transform: rotate(45deg);
+}
+
+.cover-ornament.bottom-left {
+  bottom: 180rpx;
+  left: 60rpx;
+  transform: rotate(-135deg);
+}
+
+.cover-ornament.bottom-right {
+  bottom: 180rpx;
+  right: 60rpx;
+  transform: rotate(135deg);
+}
+
+.cover-content {
+  text-align: center;
+  padding: var(--spacing-xl) var(--spacing-md);
+}
+
+.cover-subtitle {
+  font-size: 22rpx;
+  letter-spacing: 12rpx;
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-md);
+  text-transform: uppercase;
+}
+
+.cover-line {
+  width: 120rpx;
+  height: 2rpx;
+  background: linear-gradient(to right, transparent, var(--color-primary), transparent);
+  margin: 0 auto var(--spacing-lg);
+}
+
+.cover-names {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24rpx;
+  margin-bottom: var(--spacing-md);
+}
+
+.name-groom,
+.name-bride {
+  font-size: 72rpx;
+  font-weight: 300;
+  color: var(--text-primary);
+  letter-spacing: 8rpx;
+}
+
+.name-and {
+  font-size: 48rpx;
+  color: var(--color-primary);
+  font-weight: 300;
+  font-style: italic;
+}
+
+.cover-title {
+  font-size: 36rpx;
+  color: var(--color-primary-dark);
+  letter-spacing: 8rpx;
+  margin-bottom: var(--spacing-md);
+  font-weight: 500;
+}
+
+.cover-date {
+  font-size: 28rpx;
+  color: var(--text-secondary);
+  letter-spacing: 4rpx;
+  margin-bottom: var(--spacing-xl);
+}
+
+/* 滑动提示动画 */
+.scroll-hint {
+  position: absolute;
+  bottom: 80rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+.scroll-text {
+  font-size: 22rpx;
+  color: var(--text-light);
+  letter-spacing: 4rpx;
+}
+
+.scroll-arrow {
+  margin-top: 12rpx;
+  animation: bounce 2s ease-in-out infinite;
+  color: var(--color-primary);
+  font-size: 28rpx;
+  transform: rotate(180deg);
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0) rotate(180deg); }
+  50% { transform: translateY(-16rpx) rotate(180deg); }
+}
+
+/* ===== 邀请函板块 ===== */
+.section-invitation {
+  background: var(--bg-primary);
+  text-align: center;
+}
+
+.invitation-ornament {
+  font-size: 48rpx;
+  color: var(--color-primary-light);
+  margin-bottom: var(--spacing-md);
+  opacity: 0.6;
+}
+
+.invitation-card {
+  margin: 0 var(--spacing-sm);
+  padding: var(--spacing-lg) var(--spacing-md);
+  border: 1rpx solid var(--border-light);
+}
+
+.invitation-text {
+  font-size: 30rpx;
+  color: var(--text-primary);
+  line-height: 2.2;
+  letter-spacing: 2rpx;
+  white-space: pre-wrap;
+}
+
+.couple-message {
+  font-size: 28rpx;
+  color: var(--text-secondary);
+  line-height: 2;
+  letter-spacing: 2rpx;
+  white-space: pre-wrap;
+  font-style: italic;
+}
+
+.couple-sign {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20rpx;
+  margin-top: var(--spacing-lg);
+  padding-top: var(--spacing-md);
+  border-top: 1rpx solid var(--border-light);
+}
+
+.sign-name {
+  font-size: 32rpx;
+  color: var(--color-primary-dark);
+  letter-spacing: 4rpx;
+  font-weight: 500;
+}
+
+.sign-and {
+  font-size: 28rpx;
+  color: var(--color-primary);
+  font-style: italic;
+}
+
+/* ===== 时间线板块 ===== */
+.section-timeline {
+  background: var(--bg-secondary);
+}
+
+.timeline {
+  position: relative;
+  padding: var(--spacing-md) 0;
+}
+
+.timeline-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2rpx;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--color-primary-light),
+    var(--color-primary-light),
+    transparent
+  );
+  transform: translateX(-50%);
+}
+
+.timeline-item {
+  position: relative;
+  padding: var(--spacing-md) 0;
+  display: flex;
+  align-items: flex-start;
+}
+
+.timeline-item.left {
+  padding-right: calc(50% + 30rpx);
+  padding-left: var(--spacing-sm);
+  justify-content: flex-end;
+}
+
+.timeline-item.right {
+  padding-left: calc(50% + 30rpx);
+  padding-right: var(--spacing-sm);
+  justify-content: flex-start;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 28rpx;
+  height: 28rpx;
+  border-radius: 50%;
+  background: var(--bg-primary);
+  border: 3rpx solid var(--color-primary);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.timeline-dot-inner {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+.timeline-card {
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+}
+
+.timeline-photo {
+  width: 100%;
+  height: 300rpx;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: #F3EBE6; /* 骨架屏占位底色 */
+}
+
+.timeline-info {
+  padding: var(--spacing-sm);
+}
+
+.timeline-date {
+  display: block;
+  font-size: 22rpx;
+  color: var(--color-primary);
+  letter-spacing: 2rpx;
+  margin-bottom: 8rpx;
+}
+
+.timeline-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8rpx;
+}
+
+.timeline-desc {
+  display: block;
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ===== 相册板块 ===== */
+.section-gallery {
+  background: var(--bg-primary);
+}
+
+.gallery-tip {
+  text-align: center;
+  margin-top: var(--spacing-sm);
+  font-size: 22rpx;
+  color: var(--text-light);
+  letter-spacing: 2rpx;
+}
+
+/* ===== 婚礼信息板块 ===== */
+.section-info {
+  background: var(--bg-secondary);
+}
+
+.info-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.info-countdown {
+  padding: var(--spacing-md);
+  margin-bottom: var(--spacing-sm);
+}
+
+.info-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--spacing-md);
+}
+
+.info-icon {
+  font-size: 48rpx;
+  margin-bottom: 12rpx;
+}
+
+.info-label {
+  font-size: 22rpx;
+  color: var(--text-light);
+  letter-spacing: 4rpx;
+  text-transform: uppercase;
+  margin-bottom: 8rpx;
+}
+
+.info-value {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: 2rpx;
+}
+
+.info-value.highlight {
+  color: var(--color-primary);
+}
+
+.info-sub {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  margin-top: 8rpx;
+}
+
+.info-address {
+  font-size: 24rpx;
+  color: var(--text-light);
+  margin-top: 8rpx;
+}
+
+.info-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 16rpx;
+  padding: 12rpx 32rpx;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  color: white;
+  border-radius: var(--radius-full);
+  font-size: 24rpx;
+  letter-spacing: 2rpx;
+}
+
+/* 婚礼提醒 */
+.reminder-section {
+  margin-top: var(--spacing-md);
+}
+
+.reminder-tip {
+  text-align: center;
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-sm);
+  letter-spacing: 2rpx;
+}
+
+.reminder-btn {
+  margin: 0 var(--spacing-md);
+}
+
+.reminder-set {
+  text-align: center;
+}
+
+.reminder-status {
+  font-size: 30rpx;
+  color: var(--color-primary);
+  font-weight: 600;
+  margin-bottom: 8rpx;
+}
+
+.reminder-sub {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  margin-bottom: 16rpx;
+}
+
+.reminder-cancel {
+  font-size: 24rpx;
+  color: var(--text-light);
+  text-decoration: underline;
+}
+
+/* ===== 祝福留言板块 ===== */
+.section-blessings {
+  background: var(--bg-primary);
+}
+
+.blessing-form {
+  margin-bottom: var(--spacing-md);
+  padding: var(--spacing-md);
+}
+
+.blessing-input {
+  width: 100%;
+  height: 80rpx;
+  padding: 0 var(--spacing-sm);
+  margin-bottom: var(--spacing-sm);
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  font-size: 28rpx;
+  color: var(--text-primary);
+  border: 1rpx solid var(--border-light);
+}
+
+/* 快捷祝福语 */
+.quick-blessings {
+  width: 100%;
+  white-space: nowrap;
+  margin-bottom: var(--spacing-sm);
+}
+
+.quick-blessings-list {
+  display: inline-flex;
+  gap: 16rpx;
+  padding-bottom: 8rpx;
+}
+
+.quick-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 10rpx 24rpx;
+  border-radius: var(--radius-full);
+  background: rgba(212, 165, 116, 0.1);
+  font-size: 24rpx;
+  color: var(--color-primary-dark);
+  border: 1rpx solid rgba(212, 165, 116, 0.2);
+  flex-shrink: 0;
+}
+
+.blessing-textarea {
+  width: 100%;
+  min-height: 160rpx;
+  padding: var(--spacing-sm);
+  margin-bottom: var(--spacing-sm);
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  font-size: 28rpx;
+  color: var(--text-primary);
+  border: 1rpx solid var(--border-light);
+  line-height: 1.6;
+}
+
+.input-placeholder {
+  color: var(--text-light);
+  font-size: 26rpx;
+}
+
+.blessing-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.blessing-item {
+  padding: var(--spacing-sm) var(--spacing-md);
+}
+
+.blessing-header {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.blessing-avatar {
+  width: 68rpx;
+  height: 68rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  color: white;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.blessing-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.blessing-name-text {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.blessing-time {
+  font-size: 22rpx;
+  color: var(--text-light);
+  margin-top: 4rpx;
+}
+
+.blessing-body {
+  font-size: 28rpx;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  padding-left: 84rpx;
+  margin-bottom: 12rpx;
+}
+
+.blessing-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-right: 8rpx;
+}
+
+.blessing-like {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 8rpx 16rpx;
+  border-radius: var(--radius-full);
+  transition: all 0.3s ease;
+}
+
+.blessing-like.liked {
+  background: var(--bg-secondary);
+}
+
+.like-icon {
+  font-size: 28rpx;
+  transition: transform 0.3s ease;
+}
+
+.blessing-like.liked .like-icon {
+  transform: scale(1.2);
+}
+
+.like-count {
+  font-size: 24rpx;
+  color: var(--text-light);
+}
+
+.blessing-empty {
+  text-align: center;
+  padding: var(--spacing-lg);
+  font-size: 26rpx;
+  color: var(--text-light);
+}
+
+/* ===== 尾声板块 ===== */
+.section-footer {
+  background: linear-gradient(
+    180deg,
+    var(--bg-primary) 0%,
+    #FFEEE6 50%,
+    #FFE4D6 100%
+  );
+  padding: var(--spacing-xl) var(--spacing-md) 120rpx;
+  text-align: center;
+}
+
+.footer-ornament {
+  font-size: 56rpx;
+  color: var(--color-primary-light);
+  opacity: 0.5;
+  margin-bottom: var(--spacing-md);
+}
+
+.footer-thanks {
+  font-size: 36rpx;
+  color: var(--text-primary);
+  letter-spacing: 8rpx;
+  margin-bottom: var(--spacing-sm);
+  font-weight: 300;
+}
+
+.footer-names {
+  font-size: 48rpx;
+  color: var(--color-primary-dark);
+  letter-spacing: 6rpx;
+  font-weight: 500;
+  margin-bottom: 12rpx;
+}
+
+.footer-date {
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  letter-spacing: 4rpx;
+  margin-bottom: var(--spacing-lg);
+}
+
+.footer-divider {
+  width: 80rpx;
+  height: 2rpx;
+  background: linear-gradient(to right, transparent, var(--color-primary-light), transparent);
+  margin: 0 auto var(--spacing-lg);
+}
+
+.share-btn {
+  width: 400rpx !important;
+  margin: 0 auto var(--spacing-lg) !important;
+}
+
+.footer-wish {
+  font-size: 24rpx;
+  color: var(--text-light);
+  letter-spacing: 4rpx;
+  font-style: italic;
+}
+
+/* 创建者专属管理入口 */
+.creator-section {
+  margin-top: var(--spacing-lg);
+}
+
+.creator-divider {
+  width: 60rpx;
+  height: 1rpx;
+  background: var(--border-light);
+  margin: 0 auto var(--spacing-md);
+}
+
+.creator-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16rpx 40rpx;
+  background: rgba(212, 165, 116, 0.12);
+  border-radius: var(--radius-full);
+  font-size: 26rpx;
+  color: var(--color-primary-dark);
+  letter-spacing: 2rpx;
+  border: 1rpx solid rgba(212, 165, 116, 0.25);
+}
